@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>James Kenneth Columna — Engineering & ML Workbench</title>
+  <title>James Kenneth Columna — ML & Mechanical Engineering</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -15,11 +15,13 @@
       --accent: #38bdf8;
       --accent-2: #34d399;
       --warn: #fbbf24;
+      --purple: #c084fc;
       --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg);
@@ -36,10 +38,10 @@
     .wrapper {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 1.5rem 1.25rem 4rem;
+      padding: 1.5rem 1.25rem 5rem;
     }
 
-    /* Header Bar */
+    /* Header */
     header {
       display: flex;
       justify-content: space-between;
@@ -49,11 +51,6 @@
       margin-bottom: 2rem;
       flex-wrap: wrap;
       gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
     }
 
     .brand-name {
@@ -69,12 +66,19 @@
       color: var(--muted);
     }
 
+    nav {
+      display: flex;
+      gap: 1.4rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 0.35rem 0.75rem;
@@ -90,19 +94,12 @@
       box-shadow: 0 0 8px var(--accent-2);
     }
 
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      font-family: var(--mono);
-      font-size: 0.82rem;
-    }
-
-    /* Split Workbench Hero */
+    /* Hero Workbench */
     .workbench {
       display: grid;
-      grid-template-columns: 1.1fr 1.3fr;
+      grid-template-columns: 1.05fr 1.35fr;
       gap: 1.25rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.75rem;
     }
 
     .panel {
@@ -122,6 +119,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
     .dossier h1 {
@@ -152,13 +151,13 @@
 
     .metric-k {
       font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
     }
 
     .metric-v {
       font-family: var(--mono);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--text);
       margin-top: 0.15rem;
@@ -179,7 +178,14 @@
       background: var(--surface-2);
       color: var(--text);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border-color 0.15s ease, transform 0.1s ease;
     }
+
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn:active { transform: translateY(1px); }
 
     .btn-primary {
       background: var(--accent);
@@ -188,12 +194,29 @@
       font-weight: 700;
     }
 
-    .btn:hover { opacity: 0.9; text-decoration: none; }
+    /* Lab Switcher */
+    .lab-tabs { display: flex; gap: 0.4rem; }
 
-    /* Interactive Canvas Simulator */
+    .lab-tab {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lab-tab.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .sim-canvas {
       width: 100%;
-      height: 210px;
+      height: 215px;
       background: #080b10;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -207,6 +230,7 @@
       gap: 0.75rem;
       font-family: var(--mono);
       font-size: 0.75rem;
+      align-items: center;
     }
 
     .control-group label {
@@ -217,14 +241,10 @@
     }
 
     .control-group span { color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .hidden { display: none !important; }
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    /* Section Headings */
+    /* Sections */
     section { margin-bottom: 2.75rem; }
 
     .sec-head {
@@ -244,11 +264,7 @@
       letter-spacing: 0.02em;
     }
 
-    .filters {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
+    .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 
     .filter-btn {
       font-family: var(--mono);
@@ -267,14 +283,14 @@
       color: var(--accent);
     }
 
-    /* Engineering Log Grid */
-    .log-grid {
+    /* Project Cards */
+    .project-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1rem;
     }
 
-    .log-card {
+    .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -282,11 +298,17 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
     }
 
-    .log-card.hidden { display: none; }
+    .project-card:hover {
+      border-color: var(--accent);
+      background: #151c29;
+      transform: translateY(-2px);
+    }
 
-    .log-top {
+    .card-top {
       display: flex;
       justify-content: space-between;
       font-family: var(--mono);
@@ -295,22 +317,18 @@
       margin-bottom: 0.45rem;
     }
 
-    .log-card h3 {
-      font-size: 1rem;
-      margin-bottom: 0.45rem;
-    }
+    .project-card h3 { font-size: 1rem; margin-bottom: 0.45rem; }
+    .project-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.9rem; }
 
-    .log-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 0.9rem;
-    }
-
-    .tags {
+    .card-footer {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
       flex-wrap: wrap;
-      gap: 0.35rem;
     }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 
     .tag {
       font-family: var(--mono);
@@ -321,6 +339,8 @@
       padding: 0.15rem 0.48rem;
       border-radius: 4px;
     }
+
+    .inspect-hint { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
 
     /* Stack Matrix */
     .stack-grid {
@@ -336,24 +356,17 @@
       margin-bottom: 0.65rem;
     }
 
-    .stack-list {
-      list-style: none;
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--text);
-    }
-
+    .stack-list { list-style: none; font-family: var(--mono); font-size: 0.82rem; }
     .stack-list li {
-      padding: 0.3rem 0;
+      padding: 0.35rem 0;
       border-bottom: 1px dashed var(--border);
       display: flex;
       justify-content: space-between;
     }
-
     .stack-list li:last-child { border-bottom: none; }
     .stack-list span { color: var(--muted); font-size: 0.75rem; }
 
-    /* Interests Strip */
+    /* Interests */
     .interests {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -368,15 +381,204 @@
       padding: 0.9rem 1rem;
     }
 
-    .interest-item h4 {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      margin-bottom: 0.3rem;
+    .interest-item h4 { font-family: var(--mono); font-size: 0.85rem; margin-bottom: 0.3rem; }
+    .interest-item p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
     }
 
-    .interest-item p {
-      font-size: 0.84rem;
-      color: var(--muted);
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .modal-body p { color: var(--muted); font-size: 0.93rem; margin-bottom: 1rem; }
+
+    .modal-code {
+      background: #080b10;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.65rem; flex-wrap: wrap; }
+
+    /* Floating Mini AI Widget */
+    .ai-fab {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 950;
+      background: var(--accent);
+      color: #0b0e14;
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.15rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ai-fab:hover { filter: brightness(1.08); }
+
+    .ai-drawer {
+      position: fixed;
+      bottom: 4.75rem;
+      right: 1.25rem;
+      width: 360px;
+      max-width: calc(100vw - 2.5rem);
+      height: 470px;
+      max-height: calc(100vh - 7rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 950;
+    }
+
+    .ai-header {
+      background: var(--surface-2);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .msg {
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      max-width: 88%;
+      line-height: 1.45;
+    }
+
+    .msg.bot {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      align-self: flex-start;
+    }
+
+    .msg.user {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--text);
+      align-self: flex-end;
+    }
+
+    .ai-chips {
+      padding: 0.5rem 0.8rem;
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      white-space: nowrap;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip:hover { border-color: var(--accent); }
+
+    .ai-input-row {
+      display: flex;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 0.75rem 0.9rem;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .ai-input-row button {
+      background: var(--accent);
+      color: #0b0e14;
+      border: none;
+      padding: 0 1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     footer {
@@ -399,25 +601,25 @@
 <body>
   <div class="wrapper">
     <header>
-      <div class="brand">
+      <div>
         <div class="brand-name">JAMES KENNETH COLUMNA</div>
         <div class="brand-sub">ML Engineering • Python Systems • Mechanical Engineering</div>
       </div>
       <nav>
-        <a href="#work">WORK_LOG</a>
-        <a href="#stack">STACK_SPEC</a>
-        <a href="#interests">OFF_CLOCK</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">Beyond Code</a>
       </nav>
       <div class="status-pill">
-        <span class="pulse"></span> AVAILABLE FOR ML / PYTHON ROLES
+        <span class="pulse"></span> OPEN TO ML &amp; PYTHON ROLES
       </div>
     </header>
 
-    <!-- Workbench: Dossier + Live Numerical Simulator -->
+    <!-- Workbench: Profile + Dual Interactive Lab -->
     <div class="workbench">
       <div class="panel dossier">
         <div class="panel-label">
-          <span>SYSTEM // PROFILE</span>
+          <span>PROFILE // ENGINEER</span>
           <span>MANILA, PH</span>
         </div>
         <h1>Applied Math, Machine Learning &amp; Reproducible Python</h1>
@@ -447,35 +649,57 @@
         </div>
 
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/v3nom69" target="_blank" rel="noopener">GitHub (@v3nom69)</a>
-          <a class="btn" href="mailto:your.email@example.com">Contact via Email</a>
+          <a class="btn btn-primary" href="https://github.com/v3nom69" target="_blank" rel="noopener">GitHub (@v3nom69) ↗</a>
+          <button class="btn" id="copyEmailBtn" onclick="copyEmail()">Copy Email</button>
+          <button class="btn" onclick="toggleAI(true)">Ask Mini AI ✦</button>
         </div>
       </div>
 
-      <!-- Live Interactive Simulation -->
+      <!-- Dual Interactive Lab -->
       <div class="panel">
         <div class="panel-label">
-          <span>INTERACTIVE LAB // 2ND-ORDER DAMPED SYSTEM ODE</span>
-          <span id="regime-label" style="color: var(--accent-2);">UNDERDAMPED</span>
-        </div>
-        <canvas id="odeCanvas" class="sim-canvas" width="520" height="210"></canvas>
-        <div class="controls">
-          <div class="control-group">
-            <label>Damping Ratio (&zeta;) <span id="zetaVal">0.18</span></label>
-            <input type="range" id="zeta" min="0.02" max="1.5" step="0.02" value="0.18" />
+          <div class="lab-tabs">
+            <button class="lab-tab active" id="tab-ode" onclick="switchLab('ode')">ODE Simulator</button>
+            <button class="lab-tab" id="tab-gd" onclick="switchLab('gd')">ML Gradient Descent</button>
           </div>
-          <div class="control-group">
-            <label>Natural Freq (&omega;n) <span id="wnVal">3.5 rad/s</span></label>
-            <input type="range" id="wn" min="1.0" max="8.0" step="0.1" value="3.5" />
+          <span id="lab-status" style="color: var(--accent-2);">UNDERDAMPED</span>
+        </div>
+
+        <!-- Lab 1: ODE -->
+        <div id="lab-ode">
+          <canvas id="odeCanvas" class="sim-canvas" width="520" height="215"></canvas>
+          <div class="controls">
+            <div class="control-group">
+              <label>Damping Ratio (&zeta;) <span id="zetaVal">0.18</span></label>
+              <input type="range" id="zeta" min="0.02" max="1.5" step="0.02" value="0.18" />
+            </div>
+            <div class="control-group">
+              <label>Natural Freq (&omega;n) <span id="wnVal">3.5 rad/s</span></label>
+              <input type="range" id="wn" min="1.0" max="8.0" step="0.1" value="3.5" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 2: Gradient Descent -->
+        <div id="lab-gd" class="hidden">
+          <canvas id="gdCanvas" class="sim-canvas" width="520" height="215"></canvas>
+          <div class="controls">
+            <div class="control-group">
+              <label>Learning Rate (&eta;) <span id="lrVal">0.12</span></label>
+              <input type="range" id="lr" min="0.02" max="0.95" step="0.02" value="0.12" />
+            </div>
+            <div style="display: flex; justify-content: flex-end;">
+              <button class="btn" onclick="resetGD()">Reset Optimizer</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Filterable Work & Engineering Log -->
-    <section id="work">
+    <!-- Clickable Projects -->
+    <section id="projects">
       <div class="sec-head">
-        <h2>01 // ENGINEERING &amp; ML WORK LOG</h2>
+        <h2>01 // FEATURED PROJECTS &amp; EXPERIENCE</h2>
         <div class="filters">
           <button class="filter-btn active" onclick="filterWork('all', this)">ALL</button>
           <button class="filter-btn" onclick="filterWork('ml', this)">ML &amp; PYTHON</button>
@@ -484,109 +708,85 @@
         </div>
       </div>
 
-      <div class="log-grid">
-        <article class="log-card" data-cat="ml">
+      <div class="project-grid">
+        <article class="project-card" data-cat="ml" onclick="openProject('pytorch')">
           <div>
-            <div class="log-top"><span>ML // PYTORCH</span><span>VERIFIED</span></div>
+            <div class="card-top"><span>ML // PYTORCH</span><span>VERIFIED</span></div>
             <h3>Reproducible PyTorch Training &amp; Tensor Debugging</h3>
-            <p>
-              Structured deterministic training and evaluation loops in PyTorch with gradient clipping,
-              loss finiteness assertions, and shape validation across model components.
-            </p>
+            <p>Deterministic training and evaluation loops in PyTorch with gradient clipping, loss finiteness assertions, and shape validation.</p>
           </div>
-          <div class="tags">
-            <span class="tag">PyTorch</span>
-            <span class="tag">Python</span>
-            <span class="tag">Deterministic ML</span>
+          <div class="card-footer">
+            <div class="tags"><span class="tag">PyTorch</span><span class="tag">Python</span></div>
+            <span class="inspect-hint">Inspect &rarr;</span>
           </div>
         </article>
 
-        <article class="log-card" data-cat="ml">
+        <article class="project-card" data-cat="ml" onclick="openProject('scipy')">
           <div>
-            <div class="log-top"><span>NUMERICAL // SCIPY</span><span>ENGINEERING</span></div>
+            <div class="card-top"><span>NUMERICAL // SCIPY</span><span>ENGINEERING</span></div>
             <h3>Vectorized ODE &amp; Matrix Analysis Scripts</h3>
-            <p>
-              Built NumPy/SciPy workflows for solving differential equations, linear systems, and
-              thermodynamics/heat-transfer problems with strict numerical tolerance checks.
-            </p>
+            <p>NumPy/SciPy workflows for solving differential equations, linear systems, and thermodynamics/heat-transfer problems.</p>
           </div>
-          <div class="tags">
-            <span class="tag">NumPy</span>
-            <span class="tag">SciPy</span>
-            <span class="tag">Differential Equations</span>
+          <div class="card-footer">
+            <div class="tags"><span class="tag">NumPy</span><span class="tag">SciPy</span></div>
+            <span class="inspect-hint">Inspect &rarr;</span>
           </div>
         </article>
 
-        <article class="log-card" data-cat="ml">
+        <article class="project-card" data-cat="ml" onclick="openProject('qa')">
           <div>
-            <div class="log-top"><span>AI_QA // EVALUATION</span><span>PRODUCTION</span></div>
+            <div class="card-top"><span>AI_QA // EVALUATION</span><span>PRODUCTION</span></div>
             <h3>AI Model &amp; Coding Agent Output Auditing</h3>
-            <p>
-              Evaluated AI-generated code, text, audio, and multimodal outputs across enterprise data
-              platforms—identifying edge-case failures, reasoning flaws, and rubric mismatches.
-            </p>
+            <p>Evaluated AI-generated code, text, audio, and multimodal outputs across enterprise platforms—catching edge cases and logic flaws.</p>
           </div>
-          <div class="tags">
-            <span class="tag">Coding Agents</span>
-            <span class="tag">Rubric QA</span>
-            <span class="tag">Edge-Case Testing</span>
+          <div class="card-footer">
+            <div class="tags"><span class="tag">Coding Agents</span><span class="tag">QA</span></div>
+            <span class="inspect-hint">Inspect &rarr;</span>
           </div>
         </article>
 
-        <article class="log-card" data-cat="mech">
+        <article class="project-card" data-cat="mech" onclick="openProject('fab')">
           <div>
-            <div class="log-top"><span>FAB // MACHINE SHOP</span><span>LAB BUILD</span></div>
+            <div class="card-top"><span>FAB // MACHINE SHOP</span><span>LAB BUILD</span></div>
             <h3>Spur Gear Milling &amp; Steel Fabrication</h3>
-            <p>
-              Milled a lightweight spur gear from engineering plastic with a university lab team,
-              and fabricated a C-clamp and steel water rack using precision grinding and arc welding.
-            </p>
+            <p>Milled a lightweight spur gear from engineering plastic with a lab team, plus fabricated a C-clamp and steel water rack via arc welding.</p>
           </div>
-          <div class="tags">
-            <span class="tag">Milling</span>
-            <span class="tag">Arc Welding</span>
-            <span class="tag">Mechanical Design</span>
+          <div class="card-footer">
+            <div class="tags"><span class="tag">Milling</span><span class="tag">Arc Welding</span></div>
+            <span class="inspect-hint">Inspect &rarr;</span>
           </div>
         </article>
 
-        <article class="log-card" data-cat="mech">
+        <article class="project-card" data-cat="mech" onclick="openProject('load')">
           <div>
-            <div class="log-top"><span>SYSTEMS // 230V</span><span>PROPOSAL</span></div>
+            <div class="card-top"><span>SYSTEMS // 230V</span><span>PROPOSAL</span></div>
             <h3>Multi-Storey Floor Plan &amp; Electrical Load Schedule</h3>
-            <p>
-              Designed a complete multi-storey residential/commercial floor plan and 230V electrical
-              load schedule alongside circuit lab experiments on the Superposition Theorem.
-            </p>
+            <p>Designed a multi-storey residential/commercial floor plan and 230V electrical load schedule alongside Superposition Theorem lab work.</p>
           </div>
-          <div class="tags">
-            <span class="tag">Load Analysis</span>
-            <span class="tag">Circuit Theory</span>
-            <span class="tag">CAD / Drafting</span>
+          <div class="card-footer">
+            <div class="tags"><span class="tag">Load Analysis</span><span class="tag">Circuits</span></div>
+            <span class="inspect-hint">Inspect &rarr;</span>
           </div>
         </article>
 
-        <article class="log-card" data-cat="web">
+        <article class="project-card" data-cat="web" onclick="openProject('web')">
           <div>
-            <div class="log-top"><span>DEV // FRONTEND</span><span>PERSONAL</span></div>
+            <div class="card-top"><span>DEV // FRONTEND</span><span>PERSONAL</span></div>
             <h3>Browser-Based Pixel Game &amp; TypeScript Tools</h3>
-            <p>
-              Built interactive browser-based pixel game mechanics using HTML5 Canvas, CSS, JavaScript,
-              and TypeScript, alongside Go programming explorations in structs and pointer methods.
-            </p>
+            <p>Built interactive browser-based pixel game mechanics using HTML5 Canvas, JavaScript, and TypeScript, plus Go fundamentals.</p>
           </div>
-          <div class="tags">
-            <span class="tag">TypeScript</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Go</span>
+          <div class="card-footer">
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">Go</span></div>
+            <span class="inspect-hint">Inspect &rarr;</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Stack Specification -->
-    <section id="stack">
+    <!-- Skills -->
+    <section id="skills">
       <div class="sec-head">
-        <h2>02 // TECHNICAL SPECIFICATION</h2>
+        <h2>02 // TECHNICAL SKILLS</h2>
       </div>
       <div class="stack-grid">
         <div class="panel stack-col">
@@ -619,10 +819,10 @@
       </div>
     </section>
 
-    <!-- Interests -->
-    <section id="interests">
+    <!-- Beyond Code -->
+    <section id="about">
       <div class="sec-head">
-        <h2>03 // INTERESTS &amp; DISCIPLINES</h2>
+        <h2>03 // BEYOND ENGINEERING</h2>
       </div>
       <div class="interests">
         <div class="interest-item">
@@ -643,97 +843,304 @@
     <footer>
       <div>BUILD_VER 2026 // JAMES KENNETH COLUMNA</div>
       <div>
-        <a href="https://github.com/v3nom69" target="_blank" rel="noopener">github.com/v3nom69</a> &middot;
-        <a href="mailto:your.email@example.com">Email</a>
+        <a href="https://github.com/v3nom69" target="_blank" rel="noopener">github.com/v3nom69 ↗</a>
       </div>
     </footer>
   </div>
 
+  <!-- Project Modal -->
+  <div id="projectModal" class="modal-backdrop hidden" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div>
+          <div id="modal-tag" style="font-family: var(--mono); font-size: 0.75rem; color: var(--accent-2); margin-bottom: 0.25rem;"></div>
+          <h3 id="modal-title" style="font-size: 1.2rem;"></h3>
+        </div>
+        <button class="modal-close" onclick="closeModal()">ESC / ✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-desc"></p>
+        <pre id="modal-code" class="modal-code"></pre>
+        <div class="modal-actions">
+          <a class="btn btn-primary" href="https://github.com/v3nom69" target="_blank" rel="noopener">Open GitHub Profile ↗</a>
+          <button class="btn" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Mini AI Assistant -->
+  <button class="ai-fab" onclick="toggleAI()">✦ Ask James AI</button>
+
+  <div id="aiDrawer" class="ai-drawer hidden">
+    <div class="ai-header">
+      <span>✦ JAMES_AI // PORTFOLIO_BOT</span>
+      <button class="modal-close" onclick="toggleAI(false)">✕</button>
+    </div>
+    <div id="aiMessages" class="ai-messages">
+      <div class="msg bot">
+        Hi! I'm James's mini portfolio AI. Ask me about his <b>certifications</b>, <b>Python/ML stack</b>, <b>projects</b>, <b>languages</b>, or <b>availability</b>.
+      </div>
+    </div>
+    <div class="ai-chips">
+      <button class="chip" onclick="askChip('What certifications does James have?')">Certifications</button>
+      <button class="chip" onclick="askChip('What is his Python and ML stack?')">ML Stack</button>
+      <button class="chip" onclick="askChip('Tell me about his AI QA experience')">AI QA</button>
+      <button class="chip" onclick="askChip('What languages does he speak?')">Languages</button>
+      <button class="chip" onclick="askChip('How can I contact him?')">Contact</button>
+    </div>
+    <form class="ai-input-row" onsubmit="handleAI(event)">
+      <input id="aiInput" type="text" placeholder="Ask anything about James..." autocomplete="off" />
+      <button type="submit">SEND</button>
+    </form>
+  </div>
+
   <script>
-    // 1. Interactive 2nd-Order Damped Harmonic Oscillator (RK4 Integration)
-    const canvas = document.getElementById("odeCanvas");
-    const ctx = canvas.getContext("2d");
+    const USER_EMAIL = "your.email@example.com";
+
+    function copyEmail() {
+      navigator.clipboard.writeText(USER_EMAIL).then(() => {
+        const btn = document.getElementById("copyEmailBtn");
+        btn.textContent = "Email Copied ✓";
+        setTimeout(() => btn.textContent = "Copy Email", 2000);
+      });
+    }
+
+    // --- Lab Switcher ---
+    function switchLab(lab) {
+      document.getElementById("lab-ode").classList.toggle("hidden", lab !== "ode");
+      document.getElementById("lab-gd").classList.toggle("hidden", lab !== "gd");
+      document.getElementById("tab-ode").classList.toggle("active", lab === "ode");
+      document.getElementById("tab-gd").classList.toggle("active", lab === "gd");
+      if (lab === "ode") drawODE(); else drawGD();
+    }
+
+    // --- ODE Simulator ---
+    const odeCanvas = document.getElementById("odeCanvas");
+    const odeCtx = odeCanvas.getContext("2d");
     const zetaSlider = document.getElementById("zeta");
     const wnSlider = document.getElementById("wn");
-    const zetaVal = document.getElementById("zetaVal");
-    const wnVal = document.getElementById("wnVal");
-    const regimeLabel = document.getElementById("regime-label");
+    const labStatus = document.getElementById("lab-status");
 
-    function drawSimulation() {
+    function drawODE() {
       const zeta = parseFloat(zetaSlider.value);
       const wn = parseFloat(wnSlider.value);
-      zetaVal.textContent = zeta.toFixed(2);
-      wnVal.textContent = wn.toFixed(1) + " rad/s";
+      document.getElementById("zetaVal").textContent = zeta.toFixed(2);
+      document.getElementById("wnVal").textContent = wn.toFixed(1) + " rad/s";
 
-      if (zeta < 0.98) {
-        regimeLabel.textContent = "UNDERDAMPED (ζ < 1)";
-        regimeLabel.style.color = "#34d399";
-      } else if (zeta <= 1.02) {
-        regimeLabel.textContent = "CRITICALLY DAMPED (ζ = 1)";
-        regimeLabel.style.color = "#38bdf8";
-      } else {
-        regimeLabel.textContent = "OVERDAMPED (ζ > 1)";
-        regimeLabel.style.color = "#fbbf24";
-      }
+      if (zeta < 0.98) { labStatus.textContent = "UNDERDAMPED (ζ < 1)"; labStatus.style.color = "#34d399"; }
+      else if (zeta <= 1.02) { labStatus.textContent = "CRITICALLY DAMPED (ζ = 1)"; labStatus.style.color = "#38bdf8"; }
+      else { labStatus.textContent = "OVERDAMPED (ζ > 1)"; labStatus.style.color = "#fbbf24"; }
 
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+      const w = odeCanvas.width, h = odeCanvas.height;
+      odeCtx.clearRect(0, 0, w, h);
+      odeCtx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      for (let i = 1; i < 6; i++) { odeCtx.beginPath(); odeCtx.moveTo(0, (h / 6) * i); odeCtx.lineTo(w, (h / 6) * i); odeCtx.stroke(); }
+      odeCtx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      odeCtx.beginPath(); odeCtx.moveTo(0, h / 2); odeCtx.lineTo(w, h / 2); odeCtx.stroke();
 
-      // Grid lines
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
-      ctx.lineWidth = 1;
-      for (let i = 1; i < 6; i++) {
-        const y = (h / 6) * i;
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-      // Equilibrium axis
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-      ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
-
-      // RK4 integration for x'' + 2*zeta*wn*x' + wn^2*x = 0, x(0)=1, v(0)=0
       let x = 1.0, v = 0.0;
-      const dt = 0.02;
-      const steps = 400;
-
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-
+      const dt = 0.02, steps = 400;
+      odeCtx.strokeStyle = "#38bdf8";
+      odeCtx.lineWidth = 2.2;
+      odeCtx.beginPath();
       for (let i = 0; i <= steps; i++) {
-        const px = (i / steps) * w;
-        const py = h / 2 - x * (h * 0.38);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-
+        const px = (i / steps) * w, py = h / 2 - x * (h * 0.38);
+        if (i === 0) odeCtx.moveTo(px, py); else odeCtx.lineTo(px, py);
         const a = (x_, v_) => -2 * zeta * wn * v_ - wn * wn * x_;
         const k1x = v, k1v = a(x, v);
         const k2x = v + 0.5 * dt * k1v, k2v = a(x + 0.5 * dt * k1x, v + 0.5 * dt * k1v);
         const k3x = v + 0.5 * dt * k2v, k3v = a(x + 0.5 * dt * k2x, v + 0.5 * dt * k2v);
         const k4x = v + dt * k3v, k4v = a(x + dt * k3x, v + dt * k3v);
-
         x += (dt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x);
         v += (dt / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
       }
-      ctx.stroke();
+      odeCtx.stroke();
     }
+    zetaSlider.addEventListener("input", drawODE);
+    wnSlider.addEventListener("input", drawODE);
+    drawODE();
 
-    zetaSlider.addEventListener("input", drawSimulation);
-    wnSlider.addEventListener("input", drawSimulation);
-    drawSimulation();
+    // --- Gradient Descent Simulator ---
+    const gdCanvas = document.getElementById("gdCanvas");
+    const gdCtx = gdCanvas.getContext("2d");
+    const lrSlider = document.getElementById("lr");
 
-    // 2. Work Log Filter
+    function drawGD() {
+      const lr = parseFloat(lrSlider.value);
+      document.getElementById("lrVal").textContent = lr.toFixed(2);
+      const w = gdCanvas.width, h = gdCanvas.height;
+      gdCtx.clearRect(0, 0, w, h);
+
+      gdCtx.strokeStyle = "rgba(148, 163, 184, 0.3)";
+      gdCtx.lineWidth = 1.5;
+      gdCtx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = -2 + (i / 200) * 4, y = x * x;
+        const px = ((x + 2) / 4) * w, py = h - 20 - (y / 4.2) * (h - 40);
+        if (i === 0) gdCtx.moveTo(px, py); else gdCtx.lineTo(px, py);
+      }
+      gdCtx.stroke();
+
+      let x = -1.8;
+      gdCtx.strokeStyle = "#c084fc";
+      gdCtx.lineWidth = 2;
+      gdCtx.beginPath();
+      for (let step = 0; step < 14; step++) {
+        const y = x * x, px = ((x + 2) / 4) * w, py = h - 20 - (y / 4.2) * (h - 40);
+        if (step === 0) gdCtx.moveTo(px, py); else gdCtx.lineTo(px, py);
+        gdCtx.fillStyle = step === 13 ? "#34d399" : "#38bdf8";
+        gdCtx.fillRect(px - 3, py - 3, 6, 6);
+        x = x - lr * (2 * x);
+      }
+      gdCtx.stroke();
+
+      labStatus.textContent = lr > 0.85 ? "OSCILLATING (HIGH η)" : "CONVERGING (L → 0)";
+      labStatus.style.color = lr > 0.85 ? "#fbbf24" : "#34d399";
+    }
+    function resetGD() { lrSlider.value = 0.12; drawGD(); }
+    lrSlider.addEventListener("input", drawGD);
+
+    // --- Filter & Modals ---
     function filterWork(cat, btn) {
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      document.querySelectorAll(".log-card").forEach(card => {
-        if (cat === "all" || card.dataset.cat === cat) {
-          card.classList.remove("hidden");
-        } else {
-          card.classList.add("hidden");
-        }
+      document.querySelectorAll(".project-card").forEach(card => {
+        card.classList.toggle("hidden", !(cat === "all" || card.dataset.cat === cat));
       });
     }
+
+    const projectData = {
+      pytorch: {
+        tag: "ML // PYTORCH",
+        title: "Reproducible PyTorch Training & Tensor Debugging",
+        desc: "Structured deterministic training loops with gradient norm clipping, explicit finite-loss assertions, and tensor shape checks to catch silent numerical bugs early.",
+        code: `def train_step(model, x, y, optimizer, criterion):\n    model.train()\n    optimizer.zero_grad(set_to_none=True)\n    loss = criterion(model(x), y)\n    assert torch.isfinite(loss), "Non-finite loss detected"\n    loss.backward()\n    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n    optimizer.step()\n    return float(loss.item())`
+      },
+      scipy: {
+        tag: "NUMERICAL // SCIPY",
+        title: "Vectorized ODE & Matrix Analysis Scripts",
+        desc: "Python scripts leveraging NumPy and SciPy for solving differential equations, linear systems, and verifying thermodynamics and heat-transfer calculations.",
+        code: `from scipy.integrate import solve_ivp\ndef damped_ode(t, y, zeta=0.18, wn=3.5):\n    x, v = y\n    return [v, -2 * zeta * wn * v - (wn ** 2) * x]\nsol = solve_ivp(damped_ode, [0, 10], [1.0, 0.0], rtol=1e-8)`
+      },
+      qa: {
+        tag: "AI_QA // EVALUATION",
+        title: "AI Model & Coding Agent Output Auditing",
+        desc: "Evaluated AI-generated code and multimodal outputs against strict rubrics across enterprise data platforms—verifying edge cases, logic correctness, and reproducibility.",
+        code: `def audit_fn(candidate_fn, ref_fn, cases):\n    passed = sum(np.allclose(candidate_fn(c), ref_fn(c), rtol=1e-5) for c in cases)\n    return {"passed": passed, "total": len(cases)}`
+      },
+      fab: {
+        tag: "FAB // MACHINE SHOP",
+        title: "Spur Gear Milling & Steel Fabrication",
+        desc: "Hands-on mechanical engineering lab builds: milled a lightweight engineering-plastic spur gear with a team, plus fabricated a C-clamp and steel water rack via grinding and electric arc welding.",
+        code: `// Machine Shop Deliverables\n- Spur Gear: Engineering plastic milling + tooth profile check\n- DIY C-Clamp: Measurement, grinding, thin-metal welding\n- Steel Water Rack: Electric arc welding & structural alignment`
+      },
+      load: {
+        tag: "SYSTEMS // 230V",
+        title: "Multi-Storey Floor Plan & Electrical Load Schedule",
+        desc: "Designed a multi-storey residential/commercial building floor plan paired with a 230V electrical load schedule, alongside Lab-Volt circuit experiments on the Superposition Theorem.",
+        code: `// Electrical Systems Summary\n- System Voltage: 230V Multi-Storey Distribution\n- Load Schedule: Breaker sizing, demand factor, wire gauge\n- Lab Verification: Parallel circuits & Superposition Theorem`
+      },
+      web: {
+        tag: "DEV // FRONTEND",
+        title: "Browser-Based Pixel Game & TypeScript Tools",
+        desc: "Built interactive browser-based pixel game mechanics using HTML5 Canvas, CSS, JavaScript, and TypeScript, alongside Go programming fundamentals.",
+        code: `interface Entity { x: number; y: number; vx: number; vy: number; }\nfunction step(e: Entity, dt: number): Entity {\n  return { ...e, x: e.x + e.vx * dt, y: e.y + e.vy * dt };\n}`
+      }
+    };
+
+    function openProject(key) {
+      const p = projectData[key];
+      document.getElementById("modal-tag").textContent = p.tag;
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-desc").textContent = p.desc;
+      document.getElementById("modal-code").textContent = p.code;
+      document.getElementById("projectModal").classList.remove("hidden");
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === "projectModal") document.getElementById("projectModal").classList.add("hidden");
+    }
+
+    // --- Mini AI Q&A Engine ---
+    const knowledgeBase = [
+      {
+        keys: ["cert", "certificate", "qualification", "credential", "degree", "school", "study", "education"],
+        reply: "James holds both a <b>Machine Learning Engineer Certificate</b> and a <b>Python Developer Certificate</b>, and is currently pursuing a <b>B.S. in Mechanical Engineering</b> (covering Differential Equations, Thermodynamics, Heat Transfer, Kinematics & Dynamics, and Engineering Data Analysis)."
+      },
+      {
+        keys: ["python", "pytorch", "numpy", "scipy", "stack", "tool", "skill", "ml", "machine learning", "code", "typescript", "go"],
+        reply: "His core technical stack includes <b>Python</b>, <b>PyTorch</b>, <b>NumPy</b>, and <b>SciPy</b> for ML and numerical computing, plus <b>TypeScript/JavaScript</b>, <b>Go</b>, and <b>AI coding agents</b> for reproducible scripting and edge-case testing."
+      },
+      {
+        keys: ["qa", "ai", "experience", "work", "job", "eval", "audit", "annotation", "freelance"],
+        reply: "James works remotely as a freelance <b>AI Data Evaluator & QA Reviewer</b>—auditing AI-generated code, text, image, and audio outputs against strict rubrics, catching reasoning flaws, and producing high-signal training data."
+      },
+      {
+        keys: ["project", "build", "mech", "gear", "weld", "game", "portfolio"],
+        reply: "His projects span <b>PyTorch training/debugging pipelines</b>, <b>NumPy/SciPy ODE solvers</b>, a <b>230V multi-storey electrical load schedule</b>, <b>machine-shop spur gear milling & arc welding</b>, and <b>browser-based pixel games</b>. Click any card in Section 01 to inspect the code!"
+      },
+      {
+        keys: ["language", "speak", "chinese", "russian", "tagalog", "english"],
+        reply: "James is fluent in <b>Chinese</b> (first language), <b>English</b>, and <b>Tagalog</b>, and is actively studying <b>Russian</b>."
+      },
+      {
+        keys: ["contact", "email", "github", "hire", "available", "availability", "location", "where"],
+        reply: `James is based in <b>Metro Manila, Philippines</b> and is available for remote ML, Python, and AI evaluation roles (including flexible/late-night shifts). Reach him on <a href="https://github.com/v3nom69" target="_blank">GitHub (@v3nom69)</a> or via email at <b>${USER_EMAIL}</b>.`
+      }
+    ];
+
+    function toggleAI(forceState) {
+      const drawer = document.getElementById("aiDrawer");
+      const show = typeof forceState === "boolean" ? forceState : drawer.classList.contains("hidden");
+      drawer.classList.toggle("hidden", !show);
+      if (show) document.getElementById("aiInput").focus();
+    }
+
+    function appendMsg(html, sender) {
+      const box = document.getElementById("aiMessages");
+      const div = document.createElement("div");
+      div.className = "msg " + sender;
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function getAIReply(query) {
+      const q = query.toLowerCase();
+      let best = null, bestScore = 0;
+      for (const item of knowledgeBase) {
+        const score = item.keys.reduce((acc, k) => acc + (q.includes(k) ? 1 : 0), 0);
+        if (score > bestScore) { bestScore = score; best = item; }
+      }
+      if (best) return best.reply;
+      return "I can answer questions about James's <b>certifications</b>, <b>Python/PyTorch stack</b>, <b>AI QA experience</b>, <b>engineering projects</b>, <b>languages</b>, or <b>contact info</b>. Try clicking one of the quick chips below!";
+    }
+
+    function askChip(text) {
+      document.getElementById("aiInput").value = text;
+      handleAI(new Event("submit"));
+    }
+
+    function handleAI(e) {
+      e.preventDefault();
+      const input = document.getElementById("aiInput");
+      const q = input.value.trim();
+      if (!q) return;
+      appendMsg(q.replace(/</g, "&lt;"), "user");
+      input.value = "";
+      const typing = appendMsg("<span style='color:var(--muted)'>Thinking...</span>", "bot");
+      setTimeout(() => {
+        typing.innerHTML = getAIReply(q);
+        const box = document.getElementById("aiMessages");
+        box.scrollTop = box.scrollHeight;
+      }, 380);
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeModal(); toggleAI(false); }
+    });
   </script>
 </body>
 </html>
